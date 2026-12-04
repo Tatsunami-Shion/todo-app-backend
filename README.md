@@ -1,16 +1,19 @@
 # Todo App Backend
 
-Бэкенд-приложение для управления задачами и категориями, написанное на FastAPI.
+Бэкенд-приложение для управления задачами и категориями, написанное на FastAPI с поддержкой PostgreSQL и кэшированием через Redis.
 
 ## Стек технологий
 * **Python 3**
 * **FastAPI** — веб-фреймворк для создания API
+* **PostgreSQL** — реляционная база данных (SQLAlchemy + Psycopg)
+* **Redis** — кэширование списков задач и категорий
+* **Pydantic / Pydantic Settings** — валидация данных и управление конфигурацией
 * **Uvicorn** — ASGI-сервер
-* **Pydantic** — валидация данных
+* **Docker** — запуск баз данных в контейнерах
 
 ## Установка и запуск
 
-1. Клонируйте репозиторий:
+1. Клонируйте репозиторий и перейдите в папку проекта:
    ```bash
    git clone https://github.com
    cd todo-app-backend
@@ -27,9 +30,21 @@
    pip install -r requirements.txt
    ```
 
-4. Запустите сервер:
+4. Настройте переменные окружения:
+   Скопируйте файл `.env.example` в `.env` и при необходимости укажите свои параметры подключения к базе данных:
    ```bash
-   uvicorn app.main:app --reload
+   cp .env.example .env
    ```
 
-После запуска документация Swagger будет доступна по адресу: `http://127.0.0`
+5. Запустите PostgreSQL и Redis в Docker:
+   ```bash
+   docker run -d --name pg-container -e POSTGRES_PASSWORD=admin -v pg-data:/var/lib/postgresql/data -p 15432:5432 postgres
+   docker run -d --name todo-redis -p 6379:6379 redis:7
+   ```
+
+6. Запустите сервер приложения:
+   ```bash
+   uvicorn app.main:app --port 8080 --reload
+   ```
+
+После запуска интерактивная документация Swagger UI будет доступна по адресу: `http://127.0.0`
