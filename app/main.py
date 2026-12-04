@@ -7,14 +7,6 @@ from app.models.base import Base
 from app.db.session import engine
 from app.api.routers.task import router as task_router
 from app.api.routers.category import router1 as category_router
-
-#docker run --name pg-container -e POSTGRES_PASSWORD=admin -v pg-data:/var/lib/postgresql -d -p 15432:5432 postgres
-#docker rm -f pg-container 
-#docker ps
-#docker exec -it pg-container psql -U postgres
-#uvicorn app.main:app --port 8080 --reload
-#docker volume create pg-data
-
     
 @asynccontextmanager
 async def lifespan(_: FastAPI):

@@ -1,15 +1,18 @@
-from dataclasses import dataclass
+from functools import lru_cache
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+class Settings(BaseSettings):
+    DATABASE_URL: str
+    redis_url: str = "redis://localhost:6379/0"
+    cache_ttl_seconds: int = 3600
+    cache_tasks_key: str = "cache:tasks_list"
+    cache_category_key: str = "cache:category_list"
+    cors_allowed_origin: list[str] = ["http://localhost:3000"]
 
-@dataclass(frozen=True)
-class Settings:
-    DATABASE_URL: str 
-    cors_allowed_origin: list[str]
-    
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
+
+@lru_cache
 def get_settings() -> Settings:
-    return Settings(
-        DATABASE_URL = "postgresql+psycopg://postgres:admin@127.0.0.1:15432/postgres",
-        cors_allowed_origin = ["http://localhost:3000"],
-    )
+    return Settings()
